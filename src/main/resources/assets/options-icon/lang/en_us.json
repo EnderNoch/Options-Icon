@@ -1,0 +1,14 @@
+{
+	"options-icon.restart": "Restart Game",
+	"options-icon.options.title": "Options Icon",
+	"options-icon.options.style": "Options Button",
+	"options-icon.options.style.icon": "Icon",
+	"options-icon.options.style.classic": "Classic",
+	"options-icon.options.style.tooltip": "Icon: Options becomes an icon in the row on the title screen and Restart Game takes its place. Classic: the title screen stays as it is. The pause menu never changes.",
+	"options-icon.options.position": "Icon Position",
+	"options-icon.options.position.first": "First",
+	"options-icon.options.position.after_game": "After Game Icons",
+	"options-icon.options.position.last": "Last",
+	"options-icon.options.restart": "Restart Game Button",
+	"options-icon.options.restart.tooltip": "Off: no Restart Game button, and Quit Game takes the whole width."
+}

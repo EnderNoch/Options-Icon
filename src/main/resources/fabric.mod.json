@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "options-icon",
+	"version": "${version}",
+	"name": "Options Icon",
+	"description": "On the title screen, moves Options into the row of small icon buttons and puts a Restart Game button in its place. The pause menu stays as it is. Mod Menu settings: button style (icon or classic) and where the icon goes in the row.",
+	"authors": [
+		"EnderNoch"
+	],
+	"license": "MIT",
+	"environment": "client",
+	"mixins": [
+		"options-icon.mixins.json"
+	],
+	"entrypoints": {
+		"client": [
+			"pl.endernoch.optionsicon.OptionsIcon"
+		],
+		"modmenu": [
+			"pl.endernoch.optionsicon.ModMenuIntegration"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"fabric-screen-api-v1": "*",
+		"minecraft": "~26.3",
+		"java": ">=25"
+	},
+	"icon": "assets/options-icon/icon.png",
+	"contact": {
+		"homepage": "https://github.com/EnderNoch/Options-Icon",
+		"sources": "https://github.com/EnderNoch/Options-Icon",
+		"issues": "https://github.com/EnderNoch/Options-Icon/issues"
+	}
+}

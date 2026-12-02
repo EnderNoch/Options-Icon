@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "pl.endernoch.optionsicon.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"MainMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

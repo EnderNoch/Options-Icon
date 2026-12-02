@@ -1,0 +1,14 @@
+{
+	"options-icon.restart": "Zrestartuj grę",
+	"options-icon.options.title": "Options Icon",
+	"options-icon.options.style": "Przycisk ustawień",
+	"options-icon.options.style.icon": "Ikona",
+	"options-icon.options.style.classic": "Klasyczny",
+	"options-icon.options.style.tooltip": "Ikona: na ekranie głównym Ustawienia stają się ikoną w pasku, a na ich miejscu jest Zrestartuj grę. Klasyczny: ekran główny bez zmian. Menu pauzy nie zmienia się nigdy.",
+	"options-icon.options.position": "Miejsce ikony",
+	"options-icon.options.position.first": "Na początku",
+	"options-icon.options.position.after_game": "Za ikonami gry",
+	"options-icon.options.position.last": "Na końcu",
+	"options-icon.options.restart": "Przycisk Zrestartuj grę",
+	"options-icon.options.restart.tooltip": "Wyłączony: nie ma przycisku Zrestartuj grę, a Wyjdź z gry zajmuje całą szerokość."
+}
