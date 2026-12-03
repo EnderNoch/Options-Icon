@@ -10,8 +10,12 @@ is.
 
 <p><img src="src/main/resources/assets/options-icon/icon.png" width="160" alt="Options Icon icon"></p>
 
+![The title screen with the gear in the icon row and Restart Game next to Quit Game](screenshots/title.png)
+
 Tested on a MacBook Air M5 with Minecraft 26.3, Fabric Loader 0.19.5, Fabric API and the Modrinth
-App, December 2026.
+App, December 2026; the screenshots are taken in the game (in Polish), with the
+[Dark OreUI Recreation](https://modrinth.com/resourcepack/dark-oreui-recreation) and
+[Monocraft Font](https://github.com/EnderNoch/Monocraft-Font) resource packs.
 
 ## Install
 
@@ -33,6 +37,10 @@ settings**. Three buttons, like Mod Menu's own button style settings:
   right after Language and Accessibility, before icons added by other mods) or *Last*.
 - **Restart Game Button** — *On* (the default) or *Off*: no Restart Game button, and Quit Game
   takes the whole width of its row.
+
+![The settings screen with the three buttons](screenshots/settings.png)
+
+![The title screen with Restart Game turned off: Quit Game takes the whole width](screenshots/title-no-restart.png)
 
 The settings are saved in `config/options-icon.json`.
 
