@@ -6,7 +6,7 @@ next to Quit Game is taken by a **Restart Game** button, in the game's language.
 changing mods, resource packs or settings that need a restart. The pause menu stays exactly as it
 is.
 
-*[Po polsku niżej.](#po-polsku)*
+*[Po polsku niżej.](#user-content-po-polsku)*
 
 <p><img src="src/main/resources/assets/options-icon/icon.png" width="160" alt="Options Icon icon"></p>
 
@@ -95,7 +95,7 @@ zasobów albo ustawień, które wymagają restartu. Menu pauzy zostaje dokładni
 
 <p><img src="src/main/resources/assets/options-icon/icon.png" width="160" alt="Ikona Options Icon"></p>
 
-![Ekran główny z zębatką w rzędzie ikon i Restart Game obok Quit Game](screenshots/title.png)
+![Ekran główny z zębatką w rzędzie ikon i Zrestartuj grę obok Wyjdź z gry](screenshots/title-pl.png)
 
 Sprawdzony na MacBooku Air M5 z Minecraftem 26.3, Fabric Loaderem 0.19.5, Fabric API i Modrinth
 App, grudzień 2026. Zrzuty są z czystego profilu: tylko Fabric API i ten mod, bez paczek zasobów.
@@ -121,9 +121,9 @@ ustawienia**. Trzy przyciski, jak w ustawieniach stylu przycisków samego Mod Me
 - **Przycisk Zrestartuj grę**: *Wł.* (domyślnie) albo *Wył.*: nie ma przycisku Zrestartuj grę, a
   Wyjdź z gry zajmuje całą szerokość swojego rzędu.
 
-![Ustawienia Options Icon: styl przycisku, miejsce ikony i Zrestartuj grę](screenshots/settings.png)
+![Ustawienia Options Icon: styl przycisku, miejsce ikony i Zrestartuj grę](screenshots/settings-pl.png)
 
-![Wyłączone Zrestartuj grę: Wyjdź z gry na całą szerokość](screenshots/title-no-restart.png)
+![Wyłączone Zrestartuj grę: Wyjdź z gry na całą szerokość](screenshots/title-no-restart-pl.png)
 
 Ustawienia zapisują się w `config/options-icon.json`.
 
