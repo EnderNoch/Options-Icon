@@ -88,6 +88,8 @@ Not an official Minecraft product. Not approved by or associated with Mojang or 
 
 ## Po polsku
 
+*[In English above.](#user-content-options-icon)*
+
 Mały mod Fabric do Minecrafta 26.3, który porządkuje ekran główny. Przycisk Ustawienia przechodzi
 do rzędu małych ikon (obok Języka i Ułatwień dostępu) jako zębatka, a jego miejsce obok Wyjdź z
 gry zajmuje przycisk **Zrestartuj grę**, w języku gry. Przydaje się po zmianie modów, paczek
