@@ -10,8 +10,11 @@ is.
 
 <p><img src="src/main/resources/assets/options-icon/icon.png" width="160" alt="Options Icon icon"></p>
 
+![The title screen with the gear in the row of icon buttons and Restart Game next to Quit Game](screenshots/title.png)
+
 Tested on a MacBook Air M5 with Minecraft 26.3, Fabric Loader 0.19.5, Fabric API and the Modrinth
-App, December 2026.
+App, December 2026. The screenshots are from a clean profile: only Fabric API and this mod, no
+resource packs.
 
 ## Install
 
@@ -33,6 +36,10 @@ settings**. Three buttons, like Mod Menu's own button style settings:
   right after Language and Accessibility, before icons added by other mods) or *Last*.
 - **Restart Game Button** — *On* (the default) or *Off*: no Restart Game button, and Quit Game
   takes the whole width of its row.
+
+![The Options Icon settings: button style, icon position and Restart Game](screenshots/settings.png)
+
+![Restart Game turned off: Quit Game takes the whole width](screenshots/title-no-restart.png)
 
 The settings are saved in `config/options-icon.json`.
 
@@ -88,8 +95,10 @@ zasobów albo ustawień, które wymagają restartu. Menu pauzy zostaje dokładni
 
 <p><img src="src/main/resources/assets/options-icon/icon.png" width="160" alt="Ikona Options Icon"></p>
 
+![Ekran główny z zębatką w rzędzie ikon i Restart Game obok Quit Game](screenshots/title.png)
+
 Sprawdzony na MacBooku Air M5 z Minecraftem 26.3, Fabric Loaderem 0.19.5, Fabric API i Modrinth
-App, grudzień 2026.
+App, grudzień 2026. Zrzuty są z czystego profilu: tylko Fabric API i ten mod, bez paczek zasobów.
 
 ### Instalacja
 
@@ -111,6 +120,10 @@ ustawienia**. Trzy przyciski, jak w ustawieniach stylu przycisków samego Mod Me
   zaraz za Językiem i Ułatwieniami dostępu, przed ikonami dodanymi przez inne mody) albo *Na końcu*.
 - **Przycisk Zrestartuj grę**: *Wł.* (domyślnie) albo *Wył.*: nie ma przycisku Zrestartuj grę, a
   Wyjdź z gry zajmuje całą szerokość swojego rzędu.
+
+![Ustawienia Options Icon: styl przycisku, miejsce ikony i Zrestartuj grę](screenshots/settings.png)
+
+![Wyłączone Zrestartuj grę: Wyjdź z gry na całą szerokość](screenshots/title-no-restart.png)
 
 Ustawienia zapisują się w `config/options-icon.json`.
 
