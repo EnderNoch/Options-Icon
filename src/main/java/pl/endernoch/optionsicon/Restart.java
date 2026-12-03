@@ -53,18 +53,39 @@ public final class Restart {
 		System.exit(keep(command));
 	}
 
-	/** In a game started by the keeper: close the game when the keeper is gone (Stop in the launcher). */
+	/**
+	 * In a game started by the keeper: close the game when the keeper is gone (Stop in the launcher).
+	 * The keeper holds the write end of this game's standard input; when the keeper ends for any reason
+	 * the system closes it and the read below returns end of file. (ProcessHandle.onExit on the keeper
+	 * fired while the keeper was still waiting, 2026-12-03, so it is not used.)
+	 */
 	static void watchKeeper() {
 		String keeper = System.getProperty(KEEPER_PID);
 		if (keeper == null) {
 			return;
 		}
+		OptionsIcon.LOGGER.info("Started by the restart keeper (pid {}), {}", keeper,
+			ProcessHandle.of(parsePid(keeper)).map(h -> "keeper is alive").orElse("ProcessHandle cannot see the keeper"));
+		Thread watcher = new Thread(() -> {
+			try {
+				byte[] buffer = new byte[256];
+				while (System.in.read(buffer) >= 0) {
+					// The keeper never writes; just wait for the pipe to close.
+				}
+			} catch (IOException e) {
+				OptionsIcon.LOGGER.warn("Lost the restart keeper's pipe", e);
+			}
+			keeperGone();
+		}, "Options Icon keeper watch");
+		watcher.setDaemon(true);
+		watcher.start();
+	}
+
+	private static long parsePid(String pid) {
 		try {
-			ProcessHandle.of(Long.parseLong(keeper)).ifPresentOrElse(
-				handle -> handle.onExit().thenRun(Restart::keeperGone),
-				Restart::keeperGone);
+			return Long.parseLong(pid);
 		} catch (NumberFormatException e) {
-			OptionsIcon.LOGGER.warn("Bad {} value {}", KEEPER_PID, keeper);
+			return -1;
 		}
 	}
 
@@ -117,10 +138,13 @@ public final class Restart {
 
 			// The old game's memory is not needed while waiting.
 			System.gc();
+			recordKeeperExit();
 
 			while (true) {
 				Files.deleteIfExists(marker);
-				Process child = new ProcessBuilder(childCommand).directory(directory).inheritIO().start();
+				Process child = new ProcessBuilder(childCommand).directory(directory).inheritIO()
+					.redirectInput(ProcessBuilder.Redirect.PIPE).start();
+				keeperLog("started the game again, pid " + child.pid());
 				stopChildOnSignals(child);
 				exitCode = child.waitFor();
 				if (!Files.exists(marker)) {
@@ -128,6 +152,7 @@ public final class Restart {
 				}
 				OptionsIcon.LOGGER.info("Restarting the game again");
 			}
+			keeperLog("the game closed with exit code " + exitCode + ", keeper ends");
 			Files.deleteIfExists(marker);
 			Files.deleteIfExists(marker.resolveSibling("java-options.txt"));
 			Files.deleteIfExists(marker.getParent());
@@ -218,5 +243,36 @@ public final class Restart {
 		command.add(KNOT_CLIENT);
 		command.addAll(Arrays.asList(FabricLoader.getInstance().getLaunchArguments(false)));
 		return command;
+	}
+
+	/** The keeper's own notes, in logs/options-icon-keeper.log (the game's log is closed by then). */
+	private static void keeperLog(String line) {
+		try {
+			Path file = Path.of(System.getProperty("user.dir"), "logs", "options-icon-keeper.log");
+			Files.writeString(file, java.time.LocalTime.now().withNano(0) + " [keeper pid " + ProcessHandle.current().pid() + "] " + line + System.lineSeparator(),
+				java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
+		} catch (IOException ignored) {
+			// Only a diagnostic.
+		}
+	}
+
+	/**
+	 * If something in the old game's process ends it while it waits, write down which thread did it
+	 * (the thread that called System.exit is still inside it while the shutdown hooks run). A process
+	 * killed from outside runs no hooks, so then the note is missing.
+	 */
+	private static void recordKeeperExit() {
+		Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+			StringBuilder note = new StringBuilder("keeper process is shutting down");
+			Thread.getAllStackTraces().forEach((thread, stack) -> {
+				if (Arrays.stream(stack).anyMatch(frame -> frame.getClassName().equals("java.lang.Shutdown"))) {
+					note.append(System.lineSeparator()).append("  called by thread \"").append(thread.getName()).append('"');
+					for (StackTraceElement frame : stack) {
+						note.append(System.lineSeparator()).append("    at ").append(frame);
+					}
+				}
+			});
+			keeperLog(note.toString());
+		}, "Options Icon keeper exit note"));
 	}
 }
