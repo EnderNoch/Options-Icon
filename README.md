@@ -1,6 +1,6 @@
 # Options Icon
 
-A small Fabric mod for Minecraft 26.3 that tidies the title screen. The Options button moves into
+A small Fabric mod for Minecraft 26.4 that tidies the title screen. The Options button moves into
 the row of small icon buttons (next to Language and Accessibility) as a gear icon, and its place
 next to Quit Game is taken by a **Restart Game** button, in the game's language. Handy after
 changing mods, resource packs or settings that need a restart. The pause menu stays exactly as it
@@ -18,7 +18,7 @@ resource packs.
 
 ## Install
 
-1. Have a Minecraft 26.3 profile with [Fabric Loader](https://fabricmc.net/use/) and
+1. Have a Minecraft 26.4 profile with [Fabric Loader](https://fabricmc.net/use/) and
    [Fabric API](https://modrinth.com/mod/fabric-api) — in the Modrinth App or Prism Launcher,
    pick Fabric when creating the profile.
 2. Download the `.jar` from [Releases](https://github.com/EnderNoch/Options-Icon/releases)
@@ -90,7 +90,7 @@ Not an official Minecraft product. Not approved by or associated with Mojang or 
 
 *[In English above.](#user-content-options-icon)*
 
-Mały mod Fabric do Minecrafta 26.3, który porządkuje ekran główny. Przycisk Ustawienia przechodzi
+Mały mod Fabric do Minecrafta 26.4, który porządkuje ekran główny. Przycisk Ustawienia przechodzi
 do rzędu małych ikon (obok Języka i Ułatwień dostępu) jako zębatka, a jego miejsce obok Wyjdź z
 gry zajmuje przycisk **Zrestartuj grę**, w języku gry. Przydaje się po zmianie modów, paczek
 zasobów albo ustawień, które wymagają restartu. Menu pauzy zostaje dokładnie takie, jak było.
@@ -104,7 +104,7 @@ App, grudzień 2026. Zrzuty są z czystego profilu: tylko Fabric API i ten mod, 
 
 ### Instalacja
 
-1. Przygotuj profil Minecraft 26.3 z [Fabric Loaderem](https://fabricmc.net/use/) i
+1. Przygotuj profil Minecraft 26.4 z [Fabric Loaderem](https://fabricmc.net/use/) i
    [Fabric API](https://modrinth.com/mod/fabric-api): w Modrinth App albo Prism Launcherze wybierz
    Fabric przy tworzeniu profilu.
 2. Pobierz plik `.jar` z [Releases](https://github.com/EnderNoch/Options-Icon/releases) i wrzuć go

@@ -100,7 +100,7 @@ final class TitleScreenButtons {
 	private static List<AbstractWidget> findRow(List<AbstractWidget> widgets) {
 		Map<Integer, List<AbstractWidget>> rowsByY = new HashMap<>();
 		for (AbstractWidget widget : widgets) {
-			if (widget.visible && widget.getWidth() == SIZE && widget.getHeight() == SIZE) {
+			if (widget.isVisible() && widget.getWidth() == SIZE && widget.getHeight() == SIZE) {
 				rowsByY.computeIfAbsent(widget.getY(), y -> new ArrayList<>()).add(widget);
 			}
 		}
